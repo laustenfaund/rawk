@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>rawk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&family=Syne+Mono&display=swap">
+<style>
+/* Layout: each section is a full-width band with its own texture; all text sits on solid oxblood label plates. */
+:root {
+  --bg: #4a1c1f;          /* oxblood */
+  --fg: #efe2dc;          /* bone */
+  --muted: color-mix(in srgb, var(--fg) 82%, var(--bg));
+  --rule: color-mix(in srgb, var(--fg) 40%, transparent);
+  /* label surface: red twig photo, darkened so text stays readable */
+  --plate: linear-gradient(rgba(74, 28, 31, .84), rgba(74, 28, 31, .84)), url("images/textures/twigs.jpg") center / cover, var(--bg);
+  --photo: #c8cacb;       /* light concrete grey: product photo backdrop */
+  --highlight: var(--fg);
+  --on-highlight: var(--bg);
+  --display: "Xanh Mono", "Courier New", monospace;
+  --body: "Syne Mono", ui-monospace, monospace;
+  --ui: "Syne Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- texture bands ---------- */
+.band { background-size: cover; background-position: center; }
+.tex-driftwood { background-image: url("images/textures/driftwood.jpg"); }
+.tex-burl      { background-image: url("images/textures/burl.jpg"); }
+.tex-cliff     { background-image: url("images/textures/cliff.jpg"); }
+.tex-veined    { background-image: url("images/textures/veined.jpg"); }
+.tex-weathered { background-image: url("images/textures/weathered.jpg"); }
+.tex-charred   { background-image: url("images/textures/charred.jpg"); }
+.tex-burnt     { background-image: url("images/textures/burnt.jpg"); }
+.strip { height: clamp(120px, 16vw, 200px); }
+
+/* ---------- label plates: red twig surface behind all text ---------- */
+.plate {
+  background: var(--plate);
+  color: var(--fg);
+  text-shadow: 0 1px 2px rgba(20, 4, 6, .85), 0 0 10px rgba(20, 4, 6, .5);
+  box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 10px 28px -12px rgba(0,0,0,.55);
+}
+
+/* ---------- header ---------- */
+.band-head .wrap { padding-block: 1.25rem; display: grid; gap: .75rem; }
+.topline {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  font-family: var(--ui); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+}
+.topline span { padding: .3rem .6rem; }
+.headbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+}
+.logo {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 4.4vw, 3rem);
+  letter-spacing: -.01em;
+  line-height: 1;
+  color: var(--fg);
+  text-decoration: none;
+}
+nav.main { display: flex; gap: 1.75rem; flex-wrap: wrap; }
+
+/* ---------- hover: highlight sweep + retype ---------- */
+.fx {
+  position: relative;
+  color: var(--fg);
+  text-decoration: none;
+  font-family: var(--ui);
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: .15em .3em;
+  margin: 0 -.3em;
+  isolation: isolate;
+  white-space: nowrap;
+  transition: color .25s ease;
+}
+.fx::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--highlight);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .32s cubic-bezier(.7,0,.2,1);
+  z-index: -1;
+}
+.fx:hover, .fx:focus-visible { color: var(--on-highlight); }
+.fx:hover::before, .fx:focus-visible::before { transform: scaleX(1); }
+.fx:focus-visible { outline: 1px dashed var(--fg); outline-offset: 3px; }
+.ch { position: relative; }
+.ch.cur::after {
+  content: "";
+  position: absolute; left: 100%; top: .1em;
+  width: .55em; height: 1em;
+  margin-left: .08em;
+  background: currentColor;
+  animation: blink .7s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- hero ---------- */
+.band-hero .wrap {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.5rem;
+  padding-block: 2.5rem;
+  align-items: end;
+}
+.photo {
+  background: var(--photo);
+  border: 1px solid var(--rule);
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+}
+.photo .tag {
+  position: absolute; left: .75rem; bottom: .6rem;
+  font-family: var(--ui); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(20, 22, 24, .55);
+  text-shadow: none;
+}
+.photo .cross { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo .cross line { stroke: rgba(20, 22, 24, .18); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.band-hero .photo { aspect-ratio: 4 / 3; }
+.hero-copy { display: grid; gap: 1.1rem; min-width: 0; padding: 1.75rem 1.5rem; }
+.eyebrow { font-family: var(--ui); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+  min-height: 2.1em;
+}
+.statement { margin: 0; max-width: 46ch; color: var(--muted); }
+
+/* ---------- size groups ---------- */
+.band-groups .wrap { padding-block: 2.5rem; }
+.groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.group {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: 1.4rem 1.25rem;
+  color: var(--fg); text-decoration: none;
+  position: relative; isolation: isolate;
+  transition: color .25s ease;
+}
+.group::before {
+  content: ""; position: absolute; inset: 0; background: var(--highlight);
+  transform: scaleY(0); transform-origin: bottom; transition: transform .35s cubic-bezier(.7,0,.2,1); z-index: -1;
+}
+.group:hover, .group:focus-visible { color: var(--on-highlight); }
+.group:hover::before, .group:focus-visible::before { transform: scaleY(1); }
+.group:focus-visible { outline: 1px dashed var(--fg); outline-offset: 3px; }
+.group .name { font-family: var(--display); font-size: 1.6rem; }
+.group .meta { font-family: var(--ui); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+
+/* ---------- featured ---------- */
+.band-featured .wrap { padding-block: 2.5rem; display: grid; gap: 1rem; }
+.section-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+  padding: .8rem 1.25rem;
+}
+h2 { font-family: var(--ui); font-weight: 400; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.card { color: var(--fg); text-decoration: none; display: grid; min-width: 0; }
+.card .photo { aspect-ratio: 4 / 5; border-bottom: 0; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.card:hover .photo { transform: translateY(-4px); }
+.card:focus-visible { outline: 1px dashed var(--fg); outline-offset: 4px; }
+.label {
+  display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; row-gap: .15rem;
+  border-top: 1px solid var(--rule); padding: .7rem .8rem .8rem;
+}
+.label .no { font-family: var(--ui); font-size: 11px; letter-spacing: .1em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.label .title { font-family: var(--display); font-size: 1.15rem; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.label .size, .label .price { font-family: var(--ui); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.label .price { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- footer ---------- */
+.band-foot .wrap { padding-block: 2.5rem; }
+.foot {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; padding: 1.75rem 1.5rem;
+}
+footer h3 { font-family: var(--ui); font-weight: 400; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 .75rem; color: var(--muted); }
+.signup { display: flex; gap: .5rem; flex-wrap: wrap; }
+.signup input {
+  flex: 1 1 12rem; min-width: 0;
+  background: transparent; color: var(--fg);
+  border: 0; border-bottom: 1px solid var(--fg);
+  font-family: var(--body); font-size: 14px; padding: .45rem 0;
+}
+.signup input::placeholder { color: var(--muted); }
+.signup input:focus { outline: none; border-bottom-width: 2px; }
+.signup button {
+  background: var(--fg); color: var(--bg); border: 0; cursor: pointer;
+  font-family: var(--ui); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: .55rem 1rem;
+}
+.signup button:focus-visible { outline: 1px dashed var(--fg); outline-offset: 3px; }
+.foot-links { display: grid; gap: .45rem; justify-items: start; }
+.small {
+  grid-column: 1 / -1;
+  font-family: var(--ui); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  border-top: 1px solid var(--rule); padding-top: 1rem;
+}
+.sr { position: absolute; left: -9999px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .band-hero .wrap { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .foot { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .groups { grid-template-columns: 1fr; }
+  nav.main { gap: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="band band-head tex-driftwood">
+  <div class="wrap">
+    <div class="topline"><span class="plate">Est. ____</span><span class="plate">Each piece one of one</span></div>
+    <div class="headbar plate">
+      <a class="logo" href="#top" id="top">rawk</a>
+      <nav class="main" aria-label="Main">
+        <a class="fx" href="#shop" data-retype>Shop</a>
+        <a class="fx" href="#about" data-retype>About</a>
+        <a class="fx" href="#care" data-retype>Care</a>
+        <a class="fx" href="#cart" data-retype>Cart (0)</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<section class="band band-hero tex-burl">
+  <div class="wrap">
+    <div class="photo" role="img" aria-label="Photo placeholder: lifestyle image">
+      <svg class="cross" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg>
+      <span class="tag">Photo · lifestyle · 4:3</span>
+    </div>
+    <div class="hero-copy plate">
+      <span class="eyebrow">Placeholder copy</span>
+      <h1 id="tagline">The tagline goes here, about this long.</h1>
+      <p class="statement">The brand statement goes here. Two or three sentences at most, set in the body face, so the length and weight of real copy can be judged against the background.</p>
+      <div><a class="fx" href="#shop" data-retype>View the collection</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="band strip tex-charred" aria-hidden="true"></div>
+
+<section class="band band-groups tex-cliff" aria-label="Size groups">
+  <div class="wrap">
+    <div class="groups">
+      <a class="group plate" href="#beginner"><span class="name">Beginner</span><span class="meta">Smallest</span></a>
+      <a class="group plate" href="#intermediate"><span class="name">Intermediate</span><span class="meta">Medium</span></a>
+      <a class="group plate" href="#advanced"><span class="name">Advanced</span><span class="meta">Largest</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-featured tex-veined" aria-label="Featured rocks">
+  <div class="wrap">
+    <div class="section-head plate"><h2>Featured</h2><a class="fx" href="#shop" data-retype>All rocks</a></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<div class="band strip tex-burnt" aria-hidden="true"></div>
+
+<footer class="band band-foot tex-weathered">
+  <div class="wrap">
+    <div class="foot plate">
+      <div>
+        <h3>Newsletter</h3>
+        <form class="signup" id="signup">
+          <label for="email" class="sr">Email</label>
+          <input id="email" type="email" placeholder="Email address">
+          <button type="submit" id="signup-btn">Sign up</button>
+        </form>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <div class="foot-links">
+          <a class="fx" href="#contact" data-retype>Contact</a>
+          <a class="fx" href="#faq" data-retype>FAQ</a>
+          <a class="fx" href="#shipping" data-retype>Shipping &amp; Returns</a>
+        </div>
+      </div>
+      <div>
+        <h3>Elsewhere</h3>
+        <div class="foot-links">
+          <a class="fx" href="#social" data-retype>Instagram</a>
+          <a class="fx" href="#social" data-retype>Journal</a>
+        </div>
+      </div>
+      <div class="small">© rawk · Small print goes here</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* sample products (empty photo boxes) */
+  const items = [
+    { no: '0001', name: 'Name', size: 'Beginner', price: '$—' },
+    { no: '0002', name: 'Name', size: 'Advanced', price: '$—' },
+    { no: '0003', name: 'Name', size: 'Intermediate', price: '$—' },
+    { no: '0004', name: 'Name', size: 'Beginner', price: '$—' },
+  ];
+  document.getElementById('cards').innerHTML = items.map(p => `
+    <a class="card plate" href="#product-${p.no}">
+      <div class="photo" role="img" aria-label="Photo placeholder: rock No. ${p.no}">
+        <svg class="cross" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg>
+        <span class="tag">Photo · 4:5</span>
+      </div>
+      <div class="label">
+        <span class="no">No. ${p.no}</span><span class="title" data-retype-card>${p.name}</span>
+        <span class="size">${p.size}</span><span class="price">${p.price}</span>
+      </div>
+    </a>`).join('');
+
+  /* retype effect: letters are hidden and revealed in place, so the element never changes size */
+  function prep(el) {
+    const text = el.textContent;
+    el.textContent = '';
+    const sr = document.createElement('span');
+    sr.className = 'sr';
+    sr.textContent = text;
+    el.appendChild(sr);
+    el._chars = [...text].map(c => {
+      const s = document.createElement('span');
+      s.className = 'ch';
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = c;
+      el.appendChild(s);
+      return s;
+    });
+  }
+  function retype(el, speed) {
+    if (reduce || el._running) return;
+    el._running = true;
+    const chars = el._chars;
+    chars.forEach(c => { c.style.visibility = 'hidden'; c.classList.remove('cur'); });
+    let i = 0;
+    const t = setInterval(() => {
+      if (i > 0) chars[i - 1].classList.remove('cur');
+      chars[i].style.visibility = 'visible';
+      chars[i].classList.add('cur');
+      i++;
+      if (i >= chars.length) {
+        clearInterval(t);
+        setTimeout(() => { chars[chars.length - 1].classList.remove('cur'); el._running = false; }, 450);
+      }
+    }, speed);
+  }
+  document.querySelectorAll('[data-retype]').forEach(el => {
+    prep(el);
+    const go = () => retype(el, 38);
+    el.addEventListener('mouseenter', go);
+    el.addEventListener('focus', go);
+  });
+  document.querySelectorAll('.card').forEach(card => {
+    const t = card.querySelector('[data-retype-card]');
+    prep(t);
+    const go = () => retype(t, 55);
+    card.addEventListener('mouseenter', go);
+    card.addEventListener('focus', go);
+  });
+
+  /* tagline types on at load */
+  const tag = document.getElementById('tagline');
+  if (tag) { prep(tag); retype(tag, 28); }
+
+  /* newsletter: sample only */
+  document.getElementById('signup').addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = document.getElementById('signup-btn');
+    btn.textContent = 'Sample only';
+    setTimeout(() => { btn.textContent = 'Sign up'; }, 1600);
+  });
+})();
+</script>
+
+</body>
+</html>
