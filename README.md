@@ -9,14 +9,14 @@ Built for Make and Do, Founding Federation, The Multiverse School.
 | File or folder | What it is |
 | --- | --- |
 | `index.html` | The home page. Its colors, fonts and layout are set in the `<style>` block at the top. |
-| `images/textures/` | The background photos, one per section of the page. |
+| `images/textures/` | The background photos, one per page. |
 
 Pages still to come: Shop, Product, About, Care, FAQ / Shipping & Returns, Cart.
 
 ## Where things live in `index.html`
 
 - **Colors and fonts:** the `:root` block at the top of the `<style>` section. Change a value there and it changes everywhere.
-- **Which photo goes behind which section:** the `tex-...` class on each section (for example `tex-burl`).
+- **Which photo goes behind which page:** the "page background" block in the `<style>` section. Each page's `<body>` has a class (for example `page-home`) that picks its photo. The photo stays still while the page scrolls over it.
 - **Featured rocks:** the `items` list near the bottom, in the `<script>` section. Each rock is one line: number, name, size group, price.
 - **Hover effects:** the "retype effect" part of the `<script>` section.
 

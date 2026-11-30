@@ -40,16 +40,18 @@ body {
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 
-/* ---------- texture bands ---------- */
-.band { background-size: cover; background-position: center; }
-.tex-driftwood { background-image: url("images/textures/driftwood.jpg"); }
-.tex-burl      { background-image: url("images/textures/burl.jpg"); }
-.tex-cliff     { background-image: url("images/textures/cliff.jpg"); }
-.tex-veined    { background-image: url("images/textures/veined.jpg"); }
-.tex-weathered { background-image: url("images/textures/weathered.jpg"); }
-.tex-charred   { background-image: url("images/textures/charred.jpg"); }
-.tex-burnt     { background-image: url("images/textures/burnt.jpg"); }
-.strip { height: clamp(260px, 42vw, 540px); }
+/* ---------- page background: one texture per page, fixed while content scrolls over it ---------- */
+body.page-home     { --page-tex: url("images/textures/burl.jpg"); }
+body.page-shop     { --page-tex: url("images/textures/cliff.jpg"); }
+body.page-product  { --page-tex: url("images/textures/veined.jpg"); }
+body.page-about    { --page-tex: url("images/textures/driftwood.jpg"); }
+body.page-care     { --page-tex: url("images/textures/weathered.jpg"); }
+body.page-faq      { --page-tex: url("images/textures/burnt.jpg"); }
+body.page-cart     { --page-tex: url("images/textures/charred.jpg"); }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--page-tex, none) center / cover no-repeat;
+}
 
 /* ---------- label plates: red twig surface behind all text ---------- */
 .plate {
@@ -239,9 +241,9 @@ footer h3 { font-family: var(--ui); font-weight: 400; font-size: 11px; letter-sp
 }
 </style>
 </head>
-<body>
+<body class="page-home">
 
-<header class="band band-head tex-driftwood">
+<header class="band band-head">
   <div class="wrap">
     <div class="topline"><span class="plate">Est. ____</span><span class="plate">Each piece one of one</span></div>
     <div class="headbar plate">
@@ -256,7 +258,7 @@ footer h3 { font-family: var(--ui); font-weight: 400; font-size: 11px; letter-sp
   </div>
 </header>
 
-<section class="band band-hero tex-burl">
+<section class="band band-hero">
   <div class="wrap">
     <div class="photo" role="img" aria-label="Photo placeholder: lifestyle image">
       <svg class="cross" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg>
@@ -271,9 +273,7 @@ footer h3 { font-family: var(--ui); font-weight: 400; font-size: 11px; letter-sp
   </div>
 </section>
 
-<div class="band strip tex-charred" aria-hidden="true"></div>
-
-<section class="band band-groups tex-cliff" aria-label="Size groups">
+<section class="band band-groups" aria-label="Size groups">
   <div class="wrap">
     <div class="groups">
       <a class="group plate" href="#beginner"><span class="name">Beginner</span><span class="meta">Smallest</span></a>
@@ -283,16 +283,14 @@ footer h3 { font-family: var(--ui); font-weight: 400; font-size: 11px; letter-sp
   </div>
 </section>
 
-<section class="band band-featured tex-veined" aria-label="Featured rocks">
+<section class="band band-featured" aria-label="Featured rocks">
   <div class="wrap">
     <div class="section-head plate"><h2>Featured</h2><a class="fx" href="#shop" data-retype>All rocks</a></div>
     <div class="cards" id="cards"></div>
   </div>
 </section>
 
-<div class="band strip tex-burnt" aria-hidden="true"></div>
-
-<footer class="band band-foot tex-weathered">
+<footer class="band band-foot">
   <div class="wrap">
     <div class="foot plate">
       <div>
