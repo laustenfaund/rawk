@@ -104,7 +104,7 @@ nav.main { display: flex; gap: 1.75rem; flex-wrap: wrap; }
   transition: transform .32s cubic-bezier(.7,0,.2,1);
   z-index: -1;
 }
-.fx:hover, .fx:focus-visible { color: var(--on-highlight); }
+.fx:hover, .fx:focus-visible { color: var(--on-highlight); text-shadow: none; }
 .fx:hover::before, .fx:focus-visible::before { transform: scaleX(1); }
 .fx:focus-visible { outline: 1px dashed var(--fg); outline-offset: 3px; }
 .ch { position: relative; }
@@ -169,7 +169,7 @@ h1 {
   content: ""; position: absolute; inset: 0; background: var(--highlight);
   transform: scaleY(0); transform-origin: bottom; transition: transform .35s cubic-bezier(.7,0,.2,1); z-index: -1;
 }
-.group:hover, .group:focus-visible { color: var(--on-highlight); }
+.group:hover, .group:focus-visible { color: var(--on-highlight); text-shadow: none; }
 .group:hover::before, .group:focus-visible::before { transform: scaleY(1); }
 .group:focus-visible { outline: 1px dashed var(--fg); outline-offset: 3px; }
 .group .name { font-family: var(--display); font-size: 1.6rem; }
