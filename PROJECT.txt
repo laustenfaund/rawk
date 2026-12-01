@@ -1,0 +1,30 @@
+rawk
+
+1. What I'm working on
+A polished storefront for one-of-a-kind found rocks, presented so seriously
+that visitors can't tell if it's real, a parody, or an art project.
+
+2. Done by Nov 30
+The full site is live at https://laustenfaund.github.io/rawk/
+- Every page works: Home, Shop (with a size filter), a Product page for each
+  rock, Cart, Checkout with order confirmation, About, Care, and FAQ with
+  Shipping & Returns.
+- The look is set: oxblood, Xanh Mono and Syne Mono type, one stationary
+  background photo per page, and hover effects.
+- Rocks are added in one list (js/rocks.js). Photo boxes are grey, ready for
+  product shots.
+Still to come: product photos, real rock details and prices, and the copy.
+
+3. What it stands on
+- Hosting: GitHub Pages
+- Fonts: Google Fonts
+- Code: plain HTML, CSS and JavaScript, built with Claude
+- No database, accounts or payments. It sends nothing anywhere. The cart is
+  kept only in the visitor's own browser.
+- Bus factor: 1 (me). The README explains how the site is put together.
+
+4. Help I need
+- Does it read as real, parody or art? First impressions from people who
+  haven't seen it before.
+- Tips on photographing small objects with consistent light and backdrop.
+- Feedback on tone once the copy is written.
