@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop · rawk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&family=Syne+Mono&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="page-shop" data-page="shop">
+
+<div id="site-header"></div>
+
+<main class="band band-page">
+  <div class="wrap">
+    <div class="page-head plate">
+      <h1 class="page-title">Shop</h1>
+      <p class="page-intro">A short line about the collection goes here. Placeholder copy.</p>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter by size">
+          <button type="button" class="fx" data-filter="all" id="filter-all">All</button>
+          <button type="button" class="fx" data-filter="Beginner" id="filter-beginner">Beginner</button>
+          <button type="button" class="fx" data-filter="Intermediate" id="filter-intermediate">Intermediate</button>
+          <button type="button" class="fx" data-filter="Advanced" id="filter-advanced">Advanced</button>
+        </div>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="empty plate" id="empty" hidden>No rocks in this size right now.</p>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/rocks.js"></script>
+<script src="js/site.js"></script>
+<script>
+  /* All rocks from js/rocks.js: available first, sold after. */
+  const list = ROCKS.filter(r => !r.sold).concat(ROCKS.filter(r => r.sold));
+  const cards = document.getElementById('cards');
+  cards.innerHTML = list.map(RAWK.cardHTML).join('');
+
+  const buttons = document.querySelectorAll('[data-filter]');
+  function show(size) {
+    let n = 0;
+    cards.querySelectorAll('.card').forEach(c => {
+      const on = size === 'all' || c.dataset.size === size;
+      c.hidden = !on;
+      if (on) n++;
+    });
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === size ? 'true' : 'false'));
+    document.getElementById('count').textContent = n + (n === 1 ? ' rock' : ' rocks');
+    document.getElementById('empty').hidden = n > 0;
+  }
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    history.replaceState(null, '', f === 'all' ? 'shop.html' : '#' + f.toLowerCase());
+    show(f);
+  }));
+
+  /* shop.html#beginner (from the home page size links) opens filtered */
+  const fromLink = { '#beginner': 'Beginner', '#intermediate': 'Intermediate', '#advanced': 'Advanced' }[location.hash];
+  show(fromLink || 'all');
+</script>
+</body>
+</html>

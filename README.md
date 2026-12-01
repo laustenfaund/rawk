@@ -8,17 +8,24 @@ Built for Make and Do, Founding Federation, The Multiverse School.
 
 | File or folder | What it is |
 | --- | --- |
-| `index.html` | The home page. Its colors, fonts and layout are set in the `<style>` block at the top. |
-| `images/textures/` | The background photos, one per page. |
+| `index.html` | Home page |
+| `shop.html` | Shop: every rock, with a size filter. Sold rocks stay listed, marked sold. |
+| `css/site.css` | The look for every page: colors, fonts, panels, hover effects, layout. |
+| `js/rocks.js` | **The rock list.** Every page that shows rocks reads from here. |
+| `js/site.js` | Shared parts: the header and footer, how a rock card looks, the hover effects. |
+| `images/textures/` | Background photos, one per page. |
+| `images/rocks/` | Product photos (to come). |
 
-Pages still to come: Shop, Product, About, Care, FAQ / Shipping & Returns, Cart.
+Pages still to come: Product, About, Care, FAQ / Shipping & Returns, Cart.
 
-## Where things live in `index.html`
+## Common changes
 
-- **Colors and fonts:** the `:root` block at the top of the `<style>` section. Change a value there and it changes everywhere.
-- **Which photo goes behind which page:** the "page background" block in the `<style>` section. Each page's `<body>` has a class (for example `page-home`) that picks its photo. The photo stays still while the page scrolls over it.
-- **Featured rocks:** the `items` list near the bottom, in the `<script>` section. Each rock is one line: number, name, size group, price.
-- **Hover effects:** the "retype effect" part of the `<script>` section.
+- **Add or edit a rock:** open `js/rocks.js`. Instructions are at the top of the file. Copy an entry and change the details.
+- **Put a rock on the home page:** set `featured: true` for it in `js/rocks.js`. The first four show.
+- **Mark a rock sold:** set `sold: true`. It stays in the shop, marked sold.
+- **Change colors or fonts:** the `:root` block at the top of `css/site.css`. Change a value there and it changes on every page.
+- **Change a page's background photo:** the "page background" block in `css/site.css`. Each page's `<body>` has a class (for example `page-shop`) that picks its photo. The photo stays still while the page scrolls over it.
+- **Change the menu or footer:** the `HEADER` and `FOOTER` sections at the top of `js/site.js`. One change updates every page.
 
 ## What it stands on
 
