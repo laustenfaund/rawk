@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout · rawk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&family=Syne+Mono&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<!-- Checkout uses the Cart page's background. No payment is taken on this site:
+     there are no card fields, and nothing typed here is sent or saved. -->
+<body class="page-cart" data-page="cart">
+
+<div id="site-header"></div>
+
+<main class="band band-page">
+  <div class="wrap">
+    <div class="page-head plate">
+      <h1 class="page-title">Checkout</h1>
+    </div>
+    <div id="checkout"></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/rocks.js"></script>
+<script src="js/site.js"></script>
+<script>
+  const box = document.getElementById('checkout');
+  const { ok } = RAWK.cartRocks();
+
+  if (!ok.length) {
+    box.innerHTML = `
+      <div class="prose plate">
+        <h2>There's nothing to check out.</h2>
+        <p>Your cart is empty, or the rocks in it have sold.</p>
+        <a class="fx back" href="shop.html" data-retype>Go to the shop</a>
+      </div>`;
+  } else {
+    const t = RAWK.totals(ok);
+    box.innerHTML = `
+      <div class="cart">
+        <form class="form plate" id="order" novalidate>
+          <fieldset>
+            <legend>Contact</legend>
+            <div class="field full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
+          </fieldset>
+          <fieldset>
+            <legend>Ship to</legend>
+            <div class="field full"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></div>
+            <div class="field full"><label for="f-address">Address</label><input id="f-address" name="address" autocomplete="street-address" required><span class="err" id="e-address"></span></div>
+            <div class="field"><label for="f-city">City</label><input id="f-city" name="city" autocomplete="address-level2" required><span class="err" id="e-city"></span></div>
+            <div class="field"><label for="f-state">State</label><input id="f-state" name="state" autocomplete="address-level1" required><span class="err" id="e-state"></span></div>
+            <div class="field"><label for="f-zip">ZIP code</label><input id="f-zip" name="zip" autocomplete="postal-code" inputmode="numeric" required><span class="err" id="e-zip"></span></div>
+            <div class="field"><label for="f-country">Country</label>
+              <select id="f-country" name="country" autocomplete="country-name"><option>United States</option><option>Canada</option><option>Other</option></select><span class="err"></span></div>
+          </fieldset>
+          <fieldset>
+            <legend>Payment</legend>
+            <p class="note field full">Payment isn't taken on this site yet. Placing an order confirms it here only.</p>
+          </fieldset>
+          <button type="submit" class="btn" id="place">Place order</button>
+        </form>
+
+        <aside class="summary plate" aria-label="Order summary">
+          <h2>Your order</h2>
+          <dl class="totals">
+            ${ok.map(r => `<dt>No. ${r.number} · ${r.name}</dt><dd>${RAWK.money(r.price)}</dd>`).join('')}
+            <dt>Shipping</dt><dd>${RAWK.money(t.shipping)}</dd>
+            <dt class="grand">Total</dt><dd class="grand">${RAWK.money(t.total)}</dd>
+          </dl>
+          <a class="fx back" href="cart.html" data-retype>Back to cart</a>
+        </aside>
+      </div>`;
+
+    const form = document.getElementById('order');
+    const rules = {
+      email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || 'Enter an email address, like name@example.com.',
+      name: v => !!v || 'Enter the name to ship to.',
+      address: v => !!v || 'Enter a street address.',
+      city: v => !!v || 'Enter a city.',
+      state: v => !!v || 'Enter a state.',
+      zip: v => /^[A-Za-z0-9 -]{3,10}$/.test(v) || 'Enter a ZIP or postal code.',
+    };
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let first = null;
+      Object.entries(rules).forEach(([k, test]) => {
+        const input = form.elements[k];
+        const res = test(input.value.trim());
+        const msg = res === true ? '' : res;
+        document.getElementById('e-' + k).textContent = msg;
+        input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        if (msg && !first) first = input;
+      });
+      if (first) { first.focus(); return; }
+
+      /* order confirmed on this page only; nothing is sent or stored */
+      const orderNo = 'RWK-' + Date.now().toString(36).toUpperCase().slice(-6);
+      const name = form.elements.name.value.trim().split(' ')[0];
+      RAWK.cart.set([]);
+      box.innerHTML = `
+        <div class="done plate">
+          <span class="eyebrow">Order confirmed</span>
+          <h2 class="page-title" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Thank you, ${name.replace(/[<>&"]/g, '')}.</h2>
+          <p class="order-no">Order ${orderNo}</p>
+          <p class="page-intro">Your order: ${ok.map(r => 'No. ' + r.number).join(', ')}.</p>
+          <p class="note">Payment isn't taken on this site yet, so no charge was made.</p>
+          <a class="fx back" href="shop.html" data-retype>Back to the shop</a>
+        </div>`;
+      RAWK.bindEffects(box);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  RAWK.bindEffects(box);
+</script>
+</body>
+</html>

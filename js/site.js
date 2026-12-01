@@ -75,6 +75,24 @@
   </div>
 </footer>`;
 
+  /* ---------- order totals (cart and checkout) ----------
+     Any unknown price or shipping makes that figure "—". */
+  RAWK.money = v => (v == null ? '$—' : '$' + (Math.round(v * 100) / 100).toFixed(v % 1 ? 2 : 0));
+  RAWK.cartRocks = () => {
+    const nums = RAWK.cart.get();
+    const all = nums.map(n => (window.ROCKS || []).find(r => r.number === n)).filter(Boolean);
+    return { ok: all.filter(r => !r.sold), gone: all.filter(r => r.sold) };
+  };
+  RAWK.totals = rocks => {
+    if (!rocks.length) return { subtotal: 0, shipping: 0, total: 0 };
+    const prices = rocks.map(r => r.price);
+    const subtotal = prices.includes(null) ? null : prices.reduce((a, b) => a + b, 0);
+    const ship = rocks.map(r => (window.SHIPPING || {})[r.size] ?? null);
+    const shipping = ship.includes(null) ? null : Math.max(...ship);
+    const total = subtotal == null || shipping == null ? null : subtotal + shipping;
+    return { subtotal, shipping, total };
+  };
+
   /* ---------- rock card (Shop grid, home page Featured) ---------- */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   RAWK.price = r => (r.price == null ? '$—' : '$' + r.price);

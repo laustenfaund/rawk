@@ -31,3 +31,7 @@ window.ROCKS = [
   { number: "0008", name: "Name", size: "Intermediate", price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: false, photos: [] },
   { number: "0009", name: "Name", size: "Advanced",     price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: false, photos: [] },
 ];
+
+/* Shipping, by size group, in dollars. The cart uses the highest one among
+   the rocks in an order (one box). null shows "—" until it's decided. */
+window.SHIPPING = { Beginner: null, Intermediate: null, Advanced: null };

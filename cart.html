@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cart · rawk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&family=Syne+Mono&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="page-cart" data-page="cart">
+
+<div id="site-header"></div>
+
+<main class="band band-page">
+  <div class="wrap">
+    <div class="page-head plate">
+      <h1 class="page-title">Cart</h1>
+      <p class="page-intro" id="cart-intro"></p>
+    </div>
+    <div id="cart"></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/rocks.js"></script>
+<script src="js/site.js"></script>
+<script>
+  const box = document.getElementById('cart');
+
+  function render() {
+    const { ok, gone } = RAWK.cartRocks();
+    const n = ok.length;
+    document.getElementById('cart-intro').textContent =
+      n ? `${n} ${n === 1 ? 'rock' : 'rocks'}. Each one is one of one.` : '';
+
+    if (!ok.length && !gone.length) {
+      box.innerHTML = `
+        <div class="prose plate">
+          <h2>Your cart is empty.</h2>
+          <p>Every rock is one of a kind. Once it's gone, it's gone.</p>
+          <a class="fx back" href="shop.html" data-retype>Go to the shop</a>
+        </div>`;
+      RAWK.bindEffects(box);
+      return;
+    }
+
+    const t = RAWK.totals(ok);
+    const line = (r, isGone) => `
+      <div class="line plate${isGone ? ' gone' : ''}">
+        ${RAWK.photoBox(r, '')}
+        <div class="meta">
+          <a href="product.html?rock=${r.number}">${r.name}</a>
+          <span class="sub">No. ${r.number} · ${r.size}</span>
+          ${isGone ? '<span class="sub">Sold to someone else. It won\'t be in your order.</span>' : ''}
+        </div>
+        <div class="right">
+          <span class="amt">${isGone ? 'Sold' : RAWK.money(r.price)}</span>
+          <button type="button" class="fx remove" data-remove="${r.number}" id="remove-${r.number}">Remove</button>
+        </div>
+      </div>`;
+
+    box.innerHTML = `
+      <div class="cart">
+        <div class="lines">${ok.map(r => line(r, false)).join('')}${gone.map(r => line(r, true)).join('')}</div>
+        <aside class="summary plate" aria-label="Order summary">
+          <h2>Summary</h2>
+          <dl class="totals">
+            <dt>Subtotal</dt><dd>${RAWK.money(t.subtotal)}</dd>
+            <dt>Shipping</dt><dd>${RAWK.money(t.shipping)}</dd>
+            <dt class="grand">Total</dt><dd class="grand">${RAWK.money(t.total)}</dd>
+          </dl>
+          <a class="btn" href="checkout.html" id="to-checkout" style="text-align:center;text-decoration:none"${ok.length ? '' : ' hidden'}>Checkout</a>
+          <a class="fx back" href="shop.html" data-retype>Keep looking</a>
+        </aside>
+      </div>`;
+
+    box.querySelectorAll('[data-remove]').forEach(b =>
+      b.addEventListener('click', () => { RAWK.cart.remove(b.dataset.remove); render(); }));
+    RAWK.bindEffects(box);
+  }
+  render();
+</script>
+</body>
+</html>

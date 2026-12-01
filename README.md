@@ -11,13 +11,17 @@ Built for Make and Do, Founding Federation, The Multiverse School.
 | `index.html` | Home page |
 | `shop.html` | Shop: every rock, with a size filter. Sold rocks stay listed, marked sold. |
 | `product.html` | One page for every rock. `product.html?rock=0001` shows rock No. 0001 from the rock list. |
+| `cart.html` | Cart: chosen rocks, remove, subtotal, shipping and total. |
+| `checkout.html` | Checkout: contact and shipping form with checks, then an order confirmation. **No payment is taken** (no card fields; nothing is sent or saved). |
+| `about.html` | About, with a Contact section (`about.html#contact`). |
+| `care.html` | Care guide. |
+| `faq.html` | FAQ, with Shipping & Returns (`faq.html#shipping`). |
 | `css/site.css` | The look for every page: colors, fonts, panels, hover effects, layout. |
 | `js/rocks.js` | **The rock list.** Every page that shows rocks reads from here. |
 | `js/site.js` | Shared parts: the header and footer, how a rock card looks, the hover effects. |
 | `images/textures/` | Background photos, one per page. |
 | `images/rocks/` | Product photos (to come). |
 
-Pages still to come: About, Care, FAQ / Shipping & Returns, Cart.
 
 ## Common changes
 
@@ -25,6 +29,7 @@ Pages still to come: About, Care, FAQ / Shipping & Returns, Cart.
 - **Put a rock on the home page:** set `featured: true` for it in `js/rocks.js`. The first four show.
 - **Mark a rock sold:** set `sold: true`. It stays in the shop, marked sold, and can't be added to the cart.
 - **Add photos to a rock:** put the files in `images/rocks/` and list their names in that rock's `photos`, main photo first. Up to four show on its page.
+- **Set shipping costs:** `SHIPPING` at the bottom of `js/rocks.js`, one amount per size group. An order pays the highest one among its rocks.
 - **Change colors or fonts:** the `:root` block at the top of `css/site.css`. Change a value there and it changes on every page.
 - **Change a page's background photo:** the "page background" block in `css/site.css`. Each page's `<body>` has a class (for example `page-shop`) that picks its photo. The photo stays still while the page scrolls over it.
 - **Change the menu or footer:** the `HEADER` and `FOOTER` sections at the top of `js/site.js`. One change updates every page.
