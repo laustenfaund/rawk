@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>rawk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&family=Syne+Mono&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="page-product" data-page="product">
+
+<div id="site-header"></div>
+
+<!-- One page shows every rock. product.html?rock=0001 shows rock No. 0001 from js/rocks.js -->
+<main class="band band-page">
+  <div class="wrap" id="product"></div>
+</main>
+
+<section class="band more" aria-label="More in this size" id="more" hidden>
+  <div class="wrap">
+    <div class="section-head plate"><h2 id="more-title">More in this size</h2><a class="fx" id="more-link" href="shop.html" data-retype>See all</a></div>
+    <div class="cards" id="more-cards"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="js/rocks.js"></script>
+<script src="js/site.js"></script>
+<script>
+  const number = new URLSearchParams(location.search).get('rock');
+  const rock = ROCKS.find(r => r.number === number);
+  const box = document.getElementById('product');
+  const dash = v => (v == null ? '—' : v);
+
+  if (!rock) {
+    /* no rock with that number */
+    box.innerHTML = `
+      <div class="page-head plate">
+        <h1 class="page-title">Not found</h1>
+        <p class="page-intro">There's no rock with that number. It may have been removed from the collection.</p>
+        <a class="fx back" href="shop.html" data-retype>Back to the shop</a>
+      </div>`;
+  } else {
+    document.title = 'No. ' + rock.number + ' · ' + rock.name + ' · rawk';
+    const photos = rock.photos.length ? rock.photos : [null, null, null, null];
+    const dims = [rock.height, rock.width, rock.depth].some(v => v != null)
+      ? `${dash(rock.height)} × ${dash(rock.width)} × ${dash(rock.depth)} in` : '—';
+
+    box.innerHTML = `
+      <a class="fx back" href="shop.html" data-retype>All rocks</a>
+      <div class="product">
+        <div class="gallery">
+          <div class="main" id="main-photo">${RAWK.photoBox({ ...rock, photos: photos[0] ? [photos[0]] : [] }, '4:5 · main')}</div>
+          <div class="thumbs" role="group" aria-label="Photos">
+            ${photos.map((f, i) => `
+              <button type="button" id="thumb-${i}" data-i="${i}" aria-pressed="${i === 0}" aria-label="Photo ${i + 1}">
+                ${RAWK.photoBox({ ...rock, photos: f ? [f] : [] }, 'angle ' + (i + 1))}
+              </button>`).join('')}
+          </div>
+        </div>
+
+        <div class="info plate">
+          <span class="no">No. ${rock.number} · ${rock.size}</span>
+          <h1 class="rock-name">${rock.name}</h1>
+          <div class="price-line">
+            <span class="price-big">${rock.sold ? 'Sold' : RAWK.price(rock)}</span>
+            <span class="oneofone">One of one</span>
+          </div>
+          <button type="button" class="btn" id="add">Add to cart</button>
+          <p class="desc">${rock.description || 'The description goes here. A few sentences about this rock. Placeholder copy.'}</p>
+          <dl class="specs">
+            <dt>Size group</dt><dd>${rock.size}</dd>
+            <dt>Dimensions</dt><dd>${dims}</dd>
+            <dt>Weight</dt><dd>${rock.weight == null ? '—' : rock.weight + ' oz'}</dd>
+            <dt>Found</dt><dd>${dash(rock.foundWhere)}</dd>
+            <dt>Date found</dt><dd>${dash(rock.foundWhen)}</dd>
+          </dl>
+        </div>
+      </div>`;
+
+    /* thumbnails switch the main photo */
+    box.querySelectorAll('.thumbs button').forEach(b => b.addEventListener('click', () => {
+      const f = photos[+b.dataset.i];
+      document.getElementById('main-photo').innerHTML = RAWK.photoBox({ ...rock, photos: f ? [f] : [] }, '4:5 · angle ' + (+b.dataset.i + 1));
+      box.querySelectorAll('.thumbs button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    }));
+
+    /* add to cart (kept in this browser only; no payment) */
+    const add = document.getElementById('add');
+    function setButton() {
+      if (rock.sold) { add.disabled = true; add.textContent = 'Sold'; }
+      else if (RAWK.cart.has(rock.number)) { add.disabled = true; add.textContent = 'In your cart'; }
+    }
+    setButton();
+    add.addEventListener('click', () => { RAWK.cart.add(rock.number); setButton(); });
+
+    /* more in this size */
+    const more = ROCKS.filter(r => r.size === rock.size && r.number !== rock.number && !r.sold).slice(0, 4);
+    if (more.length) {
+      document.getElementById('more').hidden = false;
+      document.getElementById('more-title').textContent = 'More ' + rock.size;
+      document.getElementById('more-link').href = 'shop.html#' + rock.size.toLowerCase();
+      document.getElementById('more-cards').innerHTML = more.map(RAWK.cardHTML).join('');
+    }
+  }
+</script>
+</body>
+</html>

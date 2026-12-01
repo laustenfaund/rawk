@@ -7,6 +7,24 @@
 (function () {
   const RAWK = (window.RAWK = {});
 
+  /* ---------- cart: a list of rock numbers kept in this visitor's browser only.
+     Nothing is sent anywhere and no payment is taken. ---------- */
+  RAWK.cart = {
+    get() { try { return JSON.parse(localStorage.getItem('rawk-cart')) || []; } catch (e) { return []; } },
+    set(list) { try { localStorage.setItem('rawk-cart', JSON.stringify(list)); } catch (e) {} RAWK.cart.updateCount(); },
+    add(number) { const l = RAWK.cart.get(); if (!l.includes(number)) l.push(number); RAWK.cart.set(l); },
+    remove(number) { RAWK.cart.set(RAWK.cart.get().filter(n => n !== number)); },
+    has(number) { return RAWK.cart.get().includes(number); },
+    updateCount() {
+      const a = document.querySelector('[data-page-link="cart"]');
+      if (!a) return;
+      const text = 'Cart (' + RAWK.cart.get().length + ')';
+      a._chars = null; a._running = false;
+      a.textContent = text;
+      if (RAWK.bindOne) RAWK.bindOne(a);
+    },
+  };
+
   /* ---------- header (top of every page) ---------- */
   const HEADER = `
 <header class="band band-head">
@@ -117,14 +135,17 @@
     }, speed);
   }
   RAWK.typeOn = (el, speed) => { prep(el); retype(el, speed || 28); };
+  RAWK.bindOne = (el) => {
+    if (el._chars) return;
+    prep(el);
+    if (el._bound) return;
+    el._bound = true;
+    const go = () => retype(el, 38);
+    el.addEventListener('mouseenter', go);
+    el.addEventListener('focus', go);
+  };
   RAWK.bindEffects = (root) => {
-    (root || document).querySelectorAll('[data-retype]').forEach(el => {
-      if (el._chars) return;
-      prep(el);
-      const go = () => retype(el, 38);
-      el.addEventListener('mouseenter', go);
-      el.addEventListener('focus', go);
-    });
+    (root || document).querySelectorAll('[data-retype]').forEach(RAWK.bindOne);
     (root || document).querySelectorAll('.card').forEach(card => {
       const t = card.querySelector('[data-retype-card]');
       if (!t || t._chars) return;
@@ -156,5 +177,5 @@
   });
 
   /* hover effects start once the page's own script has added its content */
-  document.addEventListener('DOMContentLoaded', () => RAWK.bindEffects());
+  document.addEventListener('DOMContentLoaded', () => { RAWK.cart.updateCount(); RAWK.bindEffects(); });
 })();
