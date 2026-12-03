@@ -70,7 +70,7 @@
           <a class="fx" href="#" data-retype>Journal</a>
         </div>
       </div>
-      <div class="small">© rawk · Small print goes here</div>
+      <div class="small">© 1982–2026 rawk</div>
     </div>
   </div>
 </footer>`;
