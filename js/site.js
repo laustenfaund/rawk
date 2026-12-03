@@ -29,7 +29,7 @@
   const HEADER = `
 <header class="band band-head">
   <div class="wrap">
-    <div class="topline"><span class="plate">Est. ____</span><span class="plate">Each piece one of one</span></div>
+    <div class="topline"><span class="plate">Est. 1982</span><span class="plate">Each piece one of one</span></div>
     <div class="headbar plate">
       <a class="logo" href="index.html">rawk</a>
       <nav class="main" aria-label="Main">
