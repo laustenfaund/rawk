@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&family=Syne+Mono&display=swap">
-<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=7">
 </head>
 <body class="page-product" data-page="product">
 
@@ -27,8 +27,8 @@
 
 <div id="site-footer"></div>
 
-<script src="js/rocks.js?v=6"></script>
-<script src="js/site.js?v=6"></script>
+<script src="js/rocks.js?v=7"></script>
+<script src="js/site.js?v=7"></script>
 <script>
   const number = new URLSearchParams(location.search).get('rock');
   const rock = ROCKS.find(r => r.number === number);
@@ -40,7 +40,7 @@
     box.innerHTML = `
       <div class="page-head plate">
         <h1 class="page-title">Not found</h1>
-        <p class="page-intro">There's no rock with that number. It may have been removed from the collection.</p>
+        <p class="page-intro">There's no rawk with that number. It may have been removed from the collection.</p>
         <a class="fx back" href="shop.html" data-retype>Back to the shop</a>
       </div>`;
   } else {
@@ -50,7 +50,7 @@
       ? `${dash(rock.height)} × ${dash(rock.width)} × ${dash(rock.depth)} in` : '—';
 
     box.innerHTML = `
-      <a class="fx back" href="shop.html" data-retype>All rocks</a>
+      <a class="fx back" href="shop.html" data-retype>All rawks</a>
       <div class="product">
         <div class="gallery">
           <div class="main" id="main-photo">${RAWK.photoBox({ ...rock, photos: photos[0] ? [photos[0]] : [] }, '4:5 · main')}</div>
@@ -70,7 +70,7 @@
             <span class="oneofone">One of one</span>
           </div>
           <button type="button" class="btn" id="add">Add to cart</button>
-          <p class="desc">${rock.description || 'The description goes here. A few sentences about this rock. Placeholder copy.'}</p>
+          <p class="desc">${rock.description || 'The description goes here. A few sentences about this rawk. Placeholder copy.'}</p>
           <dl class="specs">
             <dt>Size group</dt><dd>${rock.size}</dd>
             <dt>Dimensions</dt><dd>${dims}</dd>

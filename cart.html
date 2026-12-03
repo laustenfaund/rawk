@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&family=Syne+Mono&display=swap">
-<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=7">
 </head>
 <body class="page-cart" data-page="cart">
 
@@ -25,8 +25,8 @@
 
 <div id="site-footer"></div>
 
-<script src="js/rocks.js?v=6"></script>
-<script src="js/site.js?v=6"></script>
+<script src="js/rocks.js?v=7"></script>
+<script src="js/site.js?v=7"></script>
 <script>
   const box = document.getElementById('cart');
 
@@ -34,13 +34,13 @@
     const { ok, gone } = RAWK.cartRocks();
     const n = ok.length;
     document.getElementById('cart-intro').textContent =
-      n ? `${n} ${n === 1 ? 'rock' : 'rocks'}. Each one is one of one.` : '';
+      n ? `${n} ${n === 1 ? 'rawk' : 'rawks'}. Each one is one of one.` : '';
 
     if (!ok.length && !gone.length) {
       box.innerHTML = `
         <div class="prose plate">
           <h2>Your cart is empty.</h2>
-          <p>Every rock is one of a kind. Once it's gone, it's gone.</p>
+          <p>Every rawk is one of a kind. Once it's gone, it's gone.</p>
           <a class="fx back" href="shop.html" data-retype>Go to the shop</a>
         </div>`;
       RAWK.bindEffects(box);

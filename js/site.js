@@ -70,7 +70,7 @@
           <a class="fx" href="#" data-retype>Journal</a>
         </div>
       </div>
-      <div class="small">© rawk · All rocks reserved</div>
+      <div class="small">© rawk · All rawks reserved</div>
     </div>
   </div>
 </footer>`;
@@ -98,8 +98,8 @@
   RAWK.price = r => (r.price == null ? '$—' : '$' + r.price);
 
   RAWK.photoBox = (r, ratio) => r.photos && r.photos.length
-    ? `<div class="photo"><img src="images/rocks/${esc(r.photos[0])}" alt="Rock No. ${esc(r.number)}, ${esc(r.name)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`
-    : `<div class="photo" role="img" aria-label="Photo placeholder: rock No. ${esc(r.number)}">
+    ? `<div class="photo"><img src="images/rocks/${esc(r.photos[0])}" alt="rawk No. ${esc(r.number)}, ${esc(r.name)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`
+    : `<div class="photo" role="img" aria-label="Photo placeholder: rawk No. ${esc(r.number)}">
         <svg class="cross" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg>
         <span class="tag">Photo · ${ratio}</span>
       </div>`;
@@ -140,6 +140,7 @@
         word.setAttribute('aria-hidden', 'true');
         el.appendChild(word);
       }
+      if (!word.textContent && /^rawks?\b/i.test(text.slice(i))) word.classList.add('rawk');
       const s = document.createElement('span');
       s.className = 'ch';
       s.textContent = c;
@@ -212,6 +213,37 @@
     if (e.persisted) document.querySelectorAll('.dust').forEach(el => el.classList.remove('dust'));
   });
 
+  /* ---------- "rawk" is never capitalized ----------
+     Every "rawk"/"rawks" in the page's text is shown in lowercase, even inside
+     labels the style sets in capitals. Runs again whenever the page adds text. */
+  const RAWK_WORD = /\brawks?\b/gi;
+  function lowerRawk(root) {
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => {
+        const p = n.parentElement;
+        if (!p || p.closest('script, style, .rawk, .sr, .ch') || !/\brawks?\b/i.test(n.data)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(n => {
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      n.data.replace(RAWK_WORD, (m, at) => {
+        if (at > last) frag.appendChild(document.createTextNode(n.data.slice(last, at)));
+        const span = document.createElement('span');
+        span.className = 'rawk';
+        span.textContent = m.toLowerCase();
+        frag.appendChild(span);
+        last = at + m.length;
+      });
+      if (last < n.data.length) frag.appendChild(document.createTextNode(n.data.slice(last)));
+      n.replaceWith(frag);
+    });
+  }
+  RAWK.lowerRawk = lowerRawk;
+
   /* ---------- put the header and footer on the page ---------- */
   const head = document.getElementById('site-header');
   const foot = document.getElementById('site-footer');
@@ -233,5 +265,13 @@
   });
 
   /* hover effects start once the page's own script has added its content */
-  document.addEventListener('DOMContentLoaded', () => { RAWK.cart.updateCount(); RAWK.bindEffects(); });
+  document.addEventListener('DOMContentLoaded', () => {
+    RAWK.cart.updateCount();
+    RAWK.bindEffects();
+    lowerRawk(document.body);
+    new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => {
+      if (n.nodeType === 1) lowerRawk(n);
+      else if (n.nodeType === 3 && n.parentElement) lowerRawk(n.parentElement);
+    }))).observe(document.body, { childList: true, subtree: true });
+  });
 })();

@@ -87,6 +87,7 @@ nav.main { display: flex; gap: 1.75rem; flex-wrap: wrap; }
 }
 .fx:focus-visible { outline: 1px dashed var(--fg); outline-offset: 3px; }
 .wd { display: inline-block; white-space: nowrap; }
+.rawk { text-transform: none; } /* "rawk" is never capitalized */
 .ch {
   display: inline-block; position: relative;
   transform: translateY(calc(var(--l, 0) * -0.38em)) scale(calc(1 + var(--l, 0) * .14));
