@@ -179,7 +179,7 @@
   };
   RAWK.bindEffects = (root) => {
     (root || document).querySelectorAll('[data-retype]').forEach(RAWK.bindOne);
-    (root || document).querySelectorAll('.card').forEach(card => {
+    (root || document).querySelectorAll('.card, .group').forEach(card => {
       const t = card.querySelector('[data-retype-card]');
       if (!t) return;
       prep(t);

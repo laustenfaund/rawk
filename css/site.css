@@ -8,8 +8,6 @@
   /* label surface: red twig photo, darkened so text stays readable */
   --plate: linear-gradient(rgba(74, 28, 31, .84), rgba(74, 28, 31, .84)), url("../images/textures/twigs.jpg") center / cover, var(--bg);
   --photo: #c8cacb;       /* light concrete grey: product photo backdrop */
-  --highlight: var(--fg);
-  --on-highlight: var(--bg);
   --display: "Xanh Mono", "Courier New", monospace;
   --body: "Syne Mono", ui-monospace, monospace;
   --ui: "Syne Mono", ui-monospace, monospace;
@@ -74,7 +72,7 @@ body::before {
 }
 nav.main { display: flex; gap: 1.75rem; flex-wrap: wrap; }
 
-/* ---------- hover: highlight sweep + wave ---------- */
+/* ---------- links and buttons (hover: wave, see js/site.js) ---------- */
 .fx {
   position: relative;
   color: var(--fg);
@@ -85,21 +83,8 @@ nav.main { display: flex; gap: 1.75rem; flex-wrap: wrap; }
   text-transform: uppercase;
   padding: .15em .3em;
   margin: 0 -.3em;
-  isolation: isolate;
   white-space: nowrap;
-  transition: color .25s ease;
 }
-.fx::before {
-  content: "";
-  position: absolute; inset: 0;
-  background: var(--highlight);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform .32s cubic-bezier(.7,0,.2,1);
-  z-index: -1;
-}
-.fx:hover, .fx:focus-visible { color: var(--on-highlight); text-shadow: none; }
-.fx:hover::before, .fx:focus-visible::before { transform: scaleX(1); }
 .fx:focus-visible { outline: 1px dashed var(--fg); outline-offset: 3px; }
 .wd { display: inline-block; white-space: nowrap; }
 .ch {
@@ -159,15 +144,8 @@ h1 {
   display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
   padding: 1.4rem 1.25rem;
   color: var(--fg); text-decoration: none;
-  position: relative; isolation: isolate;
-  transition: color .25s ease;
+  position: relative;
 }
-.group::before {
-  content: ""; position: absolute; inset: 0; background: var(--highlight);
-  transform: scaleY(0); transform-origin: bottom; transition: transform .35s cubic-bezier(.7,0,.2,1); z-index: -1;
-}
-.group:hover, .group:focus-visible { color: var(--on-highlight); text-shadow: none; }
-.group:hover::before, .group:focus-visible::before { transform: scaleY(1); }
 .group:focus-visible { outline: 1px dashed var(--fg); outline-offset: 3px; }
 .group .name { font-family: var(--display); font-size: 1.6rem; }
 .group .meta { font-family: var(--ui); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
