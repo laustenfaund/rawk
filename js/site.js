@@ -19,7 +19,7 @@
       const a = document.querySelector('[data-page-link="cart"]');
       if (!a) return;
       const text = 'Cart (' + RAWK.cart.get().length + ')';
-      a._chars = null; a._running = false;
+      a._chars = null;
       a.textContent = text;
       if (RAWK.bindOne) RAWK.bindOne(a);
     },
@@ -116,7 +116,11 @@
       </div>
     </a>`;
 
-  /* ---------- retype effect: letters hide and reappear in place, so nothing changes size ---------- */
+  /* ---------- text effects ----------
+     prep():      splits text into one span per letter (words kept together so lines wrap normally)
+     blurIn():    letters come into focus one after another (home tagline on load)
+     wave:        letters near the mouse rise off the page (links and buttons)
+     disintegrate: letters scatter and fade when a link to another page is clicked */
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function prep(el) {
     if (el._chars) return;
@@ -126,53 +130,87 @@
     sr.className = 'sr';
     sr.textContent = text;
     el.appendChild(sr);
-    el._chars = [...text].map(c => {
+    el._chars = [];
+    let word = null;
+    [...text].forEach((c, i) => {
+      if (c === ' ') { word = null; el.appendChild(document.createTextNode(' ')); return; }
+      if (!word) {
+        word = document.createElement('span');
+        word.className = 'wd';
+        word.setAttribute('aria-hidden', 'true');
+        el.appendChild(word);
+      }
       const s = document.createElement('span');
       s.className = 'ch';
-      s.setAttribute('aria-hidden', 'true');
       s.textContent = c;
-      el.appendChild(s);
-      return s;
+      s.style.setProperty('--i', i);
+      word.appendChild(s);
+      el._chars.push(s);
     });
   }
-  function retype(el, speed) {
-    if (reduce || el._running || !el._chars.length) return;
-    el._running = true;
-    const chars = el._chars;
-    chars.forEach(c => { c.style.visibility = 'hidden'; c.classList.remove('cur'); });
-    let i = 0;
-    const t = setInterval(() => {
-      if (i > 0) chars[i - 1].classList.remove('cur');
-      chars[i].style.visibility = 'visible';
-      chars[i].classList.add('cur');
-      i++;
-      if (i >= chars.length) {
-        clearInterval(t);
-        setTimeout(() => { chars[chars.length - 1].classList.remove('cur'); el._running = false; }, 450);
-      }
-    }, speed);
+
+  RAWK.blurIn = (el) => { prep(el); if (!reduce) el.classList.add('blurin'); };
+
+  /* zone: the area the mouse moves over; getChars: the letters that rise */
+  function wave(zone, getChars) {
+    if (reduce || zone._wave) return;
+    zone._wave = true;
+    const lift = (c, l) => {
+      c.style.setProperty('--l', l);
+      c.style.textShadow = l ? `0 ${(l * .32).toFixed(3)}em ${(l * .3).toFixed(3)}em rgba(0,0,0,${(l * .45).toFixed(3)})` : '';
+    };
+    zone.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      (getChars() || []).forEach(c => {
+        const r = c.getBoundingClientRect();
+        const sigma = parseFloat(getComputedStyle(c).fontSize) * 1.5;
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.6;
+        const l = Math.exp(-(dx * dx + dy * dy) / (2 * sigma * sigma));
+        lift(c, l < .02 ? 0 : +l.toFixed(3));
+      });
+    });
+    zone.addEventListener('pointerleave', () => (getChars() || []).forEach(c => lift(c, 0)));
   }
-  RAWK.typeOn = (el, speed) => { prep(el); retype(el, speed || 28); };
+
   RAWK.bindOne = (el) => {
-    if (el._chars) return;
     prep(el);
-    if (el._bound) return;
-    el._bound = true;
-    const go = () => retype(el, 38);
-    el.addEventListener('mouseenter', go);
-    el.addEventListener('focus', go);
+    wave(el, () => el._chars);
   };
   RAWK.bindEffects = (root) => {
     (root || document).querySelectorAll('[data-retype]').forEach(RAWK.bindOne);
     (root || document).querySelectorAll('.card').forEach(card => {
       const t = card.querySelector('[data-retype-card]');
-      if (!t || t._chars) return;
+      if (!t) return;
       prep(t);
-      const go = () => retype(t, 55);
-      card.addEventListener('mouseenter', go);
-      card.addEventListener('focus', go);
+      wave(card, () => t._chars);
     });
   };
+
+  /* disintegrate on click, then go to the page */
+  document.addEventListener('click', e => {
+    if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank') return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.search === location.search) return; /* same page */
+    const t = a._chars ? a : a.querySelector('[data-retype-card]');
+    if (!t || !t._chars) return;
+    e.preventDefault();
+    t._chars.forEach(c => {
+      c.style.setProperty('--dx', ((Math.random() - .5) * 1.4).toFixed(2) + 'em');
+      c.style.setProperty('--dy', (-.3 - Math.random() * 1.2).toFixed(2) + 'em');
+      c.style.setProperty('--dr', ((Math.random() - .5) * 80).toFixed(0) + 'deg');
+      c.style.setProperty('--dd', (Math.random() * 160).toFixed(0) + 'ms');
+    });
+    t.classList.add('dust');
+    setTimeout(() => { location.href = a.href; }, 560);
+  });
+  /* coming back with the Back button: put the letters back */
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) document.querySelectorAll('.dust').forEach(el => el.classList.remove('dust'));
+  });
 
   /* ---------- put the header and footer on the page ---------- */
   const head = document.getElementById('site-header');

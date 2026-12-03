@@ -74,7 +74,7 @@ body::before {
 }
 nav.main { display: flex; gap: 1.75rem; flex-wrap: wrap; }
 
-/* ---------- hover: highlight sweep + retype ---------- */
+/* ---------- hover: highlight sweep + wave ---------- */
 .fx {
   position: relative;
   color: var(--fg);
@@ -101,16 +101,19 @@ nav.main { display: flex; gap: 1.75rem; flex-wrap: wrap; }
 .fx:hover, .fx:focus-visible { color: var(--on-highlight); text-shadow: none; }
 .fx:hover::before, .fx:focus-visible::before { transform: scaleX(1); }
 .fx:focus-visible { outline: 1px dashed var(--fg); outline-offset: 3px; }
-.ch { position: relative; }
-.ch.cur::after {
-  content: "";
-  position: absolute; left: 100%; top: .1em;
-  width: .55em; height: 1em;
-  margin-left: .08em;
-  background: currentColor;
-  animation: blink .7s steps(1) infinite;
+.wd { display: inline-block; white-space: nowrap; }
+.ch {
+  display: inline-block; position: relative;
+  transform: translateY(calc(var(--l, 0) * -0.38em)) scale(calc(1 + var(--l, 0) * .14));
+  transition: transform .2s ease-out, text-shadow .2s ease-out;
 }
-@keyframes blink { 50% { opacity: 0; } }
+/* home tagline on load: blur to sharp, letter by letter */
+.blurin .ch { animation: unblur .93s ease both; animation-delay: calc(var(--i) * 24ms); }
+@keyframes unblur { from { opacity: 0; filter: blur(8px); } }
+/* clicking a link: letters scatter and fade */
+.dust .ch { animation: dust .5s ease-in both; animation-delay: var(--dd, 0ms); }
+@keyframes dust { to { opacity: 0; filter: blur(4px); transform: translate(var(--dx), var(--dy)) rotate(var(--dr)); } }
+@media (prefers-reduced-motion: reduce) { .ch { transition: none; } .blurin .ch, .dust .ch { animation: none; } }
 
 /* ---------- hero ---------- */
 .band-hero .wrap {
