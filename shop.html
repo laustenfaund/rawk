@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&family=Syne+Mono&display=swap">
-<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/site.css?v=8">
 </head>
 <body class="page-shop" data-page="shop">
 
@@ -21,9 +21,9 @@
       <div class="toolbar">
         <div class="filters" role="group" aria-label="Filter by size">
           <button type="button" class="fx" data-filter="all" id="filter-all">All</button>
-          <button type="button" class="fx" data-filter="Beginner" id="filter-beginner">Beginner</button>
-          <button type="button" class="fx" data-filter="Intermediate" id="filter-intermediate">Intermediate</button>
-          <button type="button" class="fx" data-filter="Advanced" id="filter-advanced">Advanced</button>
+          <button type="button" class="fx" data-filter="Scree" id="filter-scree">Scree</button>
+          <button type="button" class="fx" data-filter="Talus" id="filter-talus">Talus</button>
+          <button type="button" class="fx" data-filter="Murlin" id="filter-murlin">Murlin</button>
         </div>
         <span class="count" id="count" aria-live="polite"></span>
       </div>
@@ -35,8 +35,8 @@
 
 <div id="site-footer"></div>
 
-<script src="js/rocks.js?v=7"></script>
-<script src="js/site.js?v=7"></script>
+<script src="js/rocks.js?v=8"></script>
+<script src="js/site.js?v=8"></script>
 <script>
   /* All rocks from js/rocks.js: available first, sold after. */
   const list = ROCKS.filter(r => !r.sold).concat(ROCKS.filter(r => r.sold));
@@ -61,8 +61,8 @@
     show(f);
   }));
 
-  /* shop.html#beginner (from the home page size links) opens filtered */
-  const fromLink = { '#beginner': 'Beginner', '#intermediate': 'Intermediate', '#advanced': 'Advanced' }[location.hash];
+  /* shop.html#scree (from the home page size links) opens filtered */
+  const fromLink = { '#scree': 'Scree', '#talus': 'Talus', '#murlin': 'Murlin' }[location.hash];
   show(fromLink || 'all');
 </script>
 </body>

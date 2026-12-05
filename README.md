@@ -1,6 +1,6 @@
 # rawk
 
-A storefront for one-of-a-kind found rocks. Each rock stands up on its own and is sold as one of one, in three size groups: Beginner (smallest), Intermediate, Advanced (largest).
+A storefront for one-of-a-kind found rocks. Each rock stands up on its own and is sold as one of one, in three size groups: Scree (smallest), Talus, Murlin (largest).
 
 Built for Make and Do, Founding Federation, The Multiverse School.
 

@@ -6,7 +6,7 @@
 
    number      catalog number, as text: "0010"
    name        the rock's name
-   size        "Beginner" (smallest), "Intermediate" or "Advanced" (largest)
+   size        "Scree" (smallest), "Talus" or "Murlin" (largest)
    price       a number, like 40 (no $ sign). null shows "$—"
    height, width, depth   numbers, in inches
    weight      a number, in ounces
@@ -21,17 +21,17 @@
    Everything below is placeholder until the real rocks are photographed. */
 
 window.ROCKS = [
-  { number: "0001", name: "Name", size: "Beginner",     price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: true,  photos: [] },
-  { number: "0002", name: "Name", size: "Advanced",     price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: true,  photos: [] },
-  { number: "0003", name: "Name", size: "Intermediate", price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: true,  photos: [] },
-  { number: "0004", name: "Name", size: "Beginner",     price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: true,  photos: [] },
-  { number: "0005", name: "Name", size: "Intermediate", price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: true,  featured: false, photos: [] },
-  { number: "0006", name: "Name", size: "Advanced",     price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: false, photos: [] },
-  { number: "0007", name: "Name", size: "Beginner",     price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: true,  featured: false, photos: [] },
-  { number: "0008", name: "Name", size: "Intermediate", price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: false, photos: [] },
-  { number: "0009", name: "Name", size: "Advanced",     price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: false, photos: [] },
+  { number: "0001", name: "Name", size: "Scree",     price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: true,  photos: [] },
+  { number: "0002", name: "Name", size: "Murlin",     price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: true,  photos: [] },
+  { number: "0003", name: "Name", size: "Talus", price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: true,  photos: [] },
+  { number: "0004", name: "Name", size: "Scree",     price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: true,  photos: [] },
+  { number: "0005", name: "Name", size: "Talus", price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: true,  featured: false, photos: [] },
+  { number: "0006", name: "Name", size: "Murlin",     price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: false, photos: [] },
+  { number: "0007", name: "Name", size: "Scree",     price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: true,  featured: false, photos: [] },
+  { number: "0008", name: "Name", size: "Talus", price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: false, photos: [] },
+  { number: "0009", name: "Name", size: "Murlin",     price: null, height: null, width: null, depth: null, weight: null, foundWhere: null, foundWhen: null, description: null, sold: false, featured: false, photos: [] },
 ];
 
 /* Shipping, by size group, in dollars. The cart uses the highest one among
    the rocks in an order (one box). null shows "—" until it's decided. */
-window.SHIPPING = { Beginner: null, Intermediate: null, Advanced: null };
+window.SHIPPING = { Scree: null, Talus: null, Murlin: null };
