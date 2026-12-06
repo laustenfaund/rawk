@@ -10,7 +10,7 @@ Built for Make and Do, Founding Federation, The Multiverse School.
 | --- | --- |
 | `index.html` | Home page |
 | `shop.html` | Shop: every rock, with a size filter. Sold rocks stay listed, marked sold. |
-| `product.html` | One page for every rock. `product.html?rock=0001` shows rock No. 0001 from the rock list. |
+| `product.html` | One page for every rock. `product.html?rock=A-001` shows rock No. A-001 from the rock list. |
 | `cart.html` | Cart: chosen rocks, remove, subtotal, shipping and total. |
 | `checkout.html` | Checkout: contact and shipping form with checks, then an order confirmation. **No payment is taken** (no card fields; nothing is sent or saved). |
 | `about.html` | About, with a Contact section (`about.html#contact`). |
