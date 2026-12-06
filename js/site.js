@@ -97,12 +97,17 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   RAWK.price = r => (r.price == null ? '$—' : '$' + r.price);
 
-  RAWK.photoBox = (r, ratio) => r.photos && r.photos.length
-    ? `<div class="photo"><img src="images/rocks/${esc(r.photos[0])}" alt="rawk No. ${esc(r.number)}, ${esc(r.name)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`
-    : `<div class="photo" role="img" aria-label="Photo placeholder: rawk No. ${esc(r.number)}">
+  /* photos: images/rocks/NNNN-1.jpg (1200 x 1500) and NNNN-1-sm.jpg (600 x 750) */
+  RAWK.photoBox = (r, ratio, sizes) => {
+    if (r.photos && r.photos.length) {
+      const f = esc(r.photos[0]), sm = f.replace(/\.jpg$/, '-sm.jpg');
+      return `<div class="photo"><img src="images/rocks/${sm}" srcset="images/rocks/${sm} 600w, images/rocks/${f} 1200w" sizes="${sizes || '(max-width: 560px) 50vw, 300px'}" loading="lazy" decoding="async" alt="rawk No. ${esc(r.number)}, ${esc(r.name)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`;
+    }
+    return `<div class="photo" role="img" aria-label="Photo placeholder: rawk No. ${esc(r.number)}">
         <svg class="cross" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg>
         <span class="tag">Photo · ${ratio}</span>
       </div>`;
+  };
 
   RAWK.cardHTML = r => `
     <a class="card plate${r.sold ? ' sold' : ''}" href="product.html?rock=${encodeURIComponent(r.number)}" data-size="${esc(r.size)}">

@@ -259,6 +259,7 @@ nav.main .fx[aria-current="page"] { text-decoration: underline; text-underline-o
 .specs dt { font-family: var(--ui); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .specs dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 .back { justify-self: start; }
+.back.plate { padding: .5em .9em; margin: 0; }
 .more .wrap { padding-block: 0 2.5rem; display: grid; gap: 1rem; }
 
 /* ---------- content pages (About, Care, FAQ) ---------- */

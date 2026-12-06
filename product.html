@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&family=Syne+Mono&display=swap">
-<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/site.css?v=10">
 </head>
 <body class="page-product" data-page="product">
 
@@ -27,8 +27,8 @@
 
 <div id="site-footer"></div>
 
-<script src="js/rocks.js?v=8"></script>
-<script src="js/site.js?v=8"></script>
+<script src="js/rocks.js?v=10"></script>
+<script src="js/site.js?v=10"></script>
 <script>
   const number = new URLSearchParams(location.search).get('rock');
   const rock = ROCKS.find(r => r.number === number);
@@ -50,14 +50,14 @@
       ? `${dash(rock.height)} × ${dash(rock.width)} × ${dash(rock.depth)} in` : '—';
 
     box.innerHTML = `
-      <a class="fx back" href="shop.html" data-retype>All rawks</a>
+      <a class="fx back plate" href="shop.html" data-retype>All rawks</a>
       <div class="product">
         <div class="gallery">
-          <div class="main" id="main-photo">${RAWK.photoBox({ ...rock, photos: photos[0] ? [photos[0]] : [] }, '4:5 · main')}</div>
+          <div class="main" id="main-photo">${RAWK.photoBox({ ...rock, photos: photos[0] ? [photos[0]] : [] }, '4:5 · main', '(max-width: 860px) 100vw, 600px')}</div>
           <div class="thumbs" role="group" aria-label="Photos">
             ${photos.map((f, i) => `
               <button type="button" id="thumb-${i}" data-i="${i}" aria-pressed="${i === 0}" aria-label="Photo ${i + 1}">
-                ${RAWK.photoBox({ ...rock, photos: f ? [f] : [] }, 'angle ' + (i + 1))}
+                ${RAWK.photoBox({ ...rock, photos: f ? [f] : [] }, 'angle ' + (i + 1), '120px')}
               </button>`).join('')}
           </div>
         </div>
@@ -84,7 +84,7 @@
     /* thumbnails switch the main photo */
     box.querySelectorAll('.thumbs button').forEach(b => b.addEventListener('click', () => {
       const f = photos[+b.dataset.i];
-      document.getElementById('main-photo').innerHTML = RAWK.photoBox({ ...rock, photos: f ? [f] : [] }, '4:5 · angle ' + (+b.dataset.i + 1));
+      document.getElementById('main-photo').innerHTML = RAWK.photoBox({ ...rock, photos: f ? [f] : [] }, '4:5 · angle ' + (+b.dataset.i + 1), '(max-width: 860px) 100vw, 600px');
       box.querySelectorAll('.thumbs button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     }));
 
