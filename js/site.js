@@ -137,7 +137,7 @@
       </div>
       <div class="label">
         <span class="no">No. ${esc(r.number)}</span><span class="title" data-retype-card>${esc(r.name)}</span>
-        <span class="size">${esc(r.size)}</span><span class="price">${r.sold ? 'Sold' : RAWK.price(r)}</span>
+        <span class="size">${esc(r.size)}</span><span class="price">${r.sold ? 'Sold' : (r.price == null ? '' : RAWK.price(r))}</span>
       </div>
     </a>`;
 

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&family=Syne+Mono&display=swap">
-<link rel="stylesheet" href="css/site.css?v=13">
+<link rel="stylesheet" href="css/site.css?v=14">
 </head>
 <body class="page-product" data-page="product">
 
@@ -27,13 +27,12 @@
 
 <div id="site-footer"></div>
 
-<script src="js/rocks.js?v=13"></script>
-<script src="js/site.js?v=13"></script>
+<script src="js/rocks.js?v=14"></script>
+<script src="js/site.js?v=14"></script>
 <script>
   const number = new URLSearchParams(location.search).get('rock');
   const rock = ROCKS.find(r => r.number === number);
   const box = document.getElementById('product');
-  const dash = v => (v == null ? '—' : v);
 
   if (!rock) {
     /* no rock with that number */
@@ -46,8 +45,19 @@
   } else {
     document.title = 'No. ' + rock.number + ' · ' + rock.name + ' · rawk';
     const photos = rock.photos.length ? rock.photos : [null, null, null, null];
-    const dims = [rock.height, rock.width, rock.depth].some(v => v != null)
-      ? `${RAWK.inches(rock.height)} × ${RAWK.inches(rock.width)} × ${RAWK.inches(rock.depth)} in` : '—';
+    /* details: a detail with no entry is left off the page */
+    const has = v => v != null && v !== '';
+    const specs = [['Size group', rock.size]];
+    if ([rock.height, rock.width, rock.depth].every(has)) {
+      specs.push(['Dimensions', `${RAWK.inches(rock.height)} × ${RAWK.inches(rock.width)} × ${RAWK.inches(rock.depth)} in`]);
+    } else {
+      [['Height', rock.height], ['Width', rock.width], ['Depth', rock.depth]]
+        .forEach(([label, v]) => { if (has(v)) specs.push([label, RAWK.inches(v) + ' in']); });
+    }
+    if (has(rock.weight)) specs.push(['Weight', RAWK.weight(rock.weight)]);
+    if (has(rock.foundWhere)) specs.push(['Found', rock.foundWhere]);
+    if (has(rock.foundWhen)) specs.push(['Date found', rock.foundWhen]);
+    const price = rock.sold ? 'Sold' : (has(rock.price) ? RAWK.price(rock) : '');
 
     box.innerHTML = `
       <a class="fx back plate" href="shop.html" data-retype>All rawks</a>
@@ -66,17 +76,13 @@
           <span class="no">No. ${rock.number} · ${rock.size}</span>
           <h1 class="rock-name">${rock.name}</h1>
           <div class="price-line">
-            <span class="price-big">${rock.sold ? 'Sold' : RAWK.price(rock)}</span>
+            ${price ? `<span class="price-big">${price}</span>` : ''}
             <span class="oneofone">One of one</span>
           </div>
           <button type="button" class="btn" id="add">Add to cart</button>
-          <p class="desc">${rock.description || 'The description goes here. A few sentences about this rawk. Placeholder copy.'}</p>
+          ${has(rock.description) ? `<p class="desc">${rock.description}</p>` : ''}
           <dl class="specs">
-            <dt>Size group</dt><dd>${rock.size}</dd>
-            <dt>Dimensions</dt><dd>${dims}</dd>
-            <dt>Weight</dt><dd>${RAWK.weight(rock.weight)}</dd>
-            <dt>Found</dt><dd>${dash(rock.foundWhere)}</dd>
-            <dt>Date found</dt><dd>${dash(rock.foundWhen)}</dd>
+            ${specs.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}
           </dl>
         </div>
       </div>`;
