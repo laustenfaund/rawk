@@ -9,9 +9,9 @@
    collection  the collection's name: "Arroyo"
    name        the rock's name
    size        "Scree" (smallest), "Talus" or "Murlin" (largest)
-   price       a number, like 40 (no $ sign). null shows "$—"
-   height, width, depth   numbers, in inches
-   weight      a number, in ounces
+   price       a number, like 40 (no $ sign); shows as $40.00. null shows "$—"
+   height, width, depth   numbers, in inches, like 2.5; shows as 2 1/2
+   weight      a number, in ounces, like 20; shows as 1 lb 4 oz
    foundWhere  where it was found
    foundWhen   when it was found
    description a few sentences

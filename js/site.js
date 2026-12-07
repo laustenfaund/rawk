@@ -77,7 +77,27 @@
 
   /* ---------- order totals (cart and checkout) ----------
      Any unknown price or shipping makes that figure "—". */
-  RAWK.money = v => (v == null ? '$—' : '$' + (Math.round(v * 100) / 100).toFixed(v % 1 ? 2 : 0));
+  RAWK.money = v => (v == null ? '$—' : '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+
+  /* ---------- measurements ----------
+     Inches show as whole numbers and fractions to the nearest 1/16 (2 1/2 in).
+     Weight is kept in ounces and shown as pounds and ounces (1 lb 4 oz). */
+  RAWK.frac = (v, den) => {
+    let w = Math.floor(v), n = Math.round((v - w) * den), d = den;
+    if (n === den) { w++; n = 0; }
+    while (n && n % 2 === 0 && d % 2 === 0) { n /= 2; d /= 2; }
+    return ((w ? String(w) : '') + (n ? (w ? ' ' : '') + n + '/' + d : '')) || '0';
+  };
+  RAWK.inches = v => (v == null ? '—' : RAWK.frac(v, 16));
+  RAWK.weight = oz => {
+    if (oz == null) return '—';
+    let lb = Math.floor(oz / 16), r = Math.round((oz - lb * 16) * 4) / 4;
+    if (r === 16) { lb++; r = 0; }
+    const parts = [];
+    if (lb) parts.push(lb + ' lb');
+    if (r || !lb) parts.push(RAWK.frac(r, 4) + ' oz');
+    return parts.join(' ');
+  };
   RAWK.cartRocks = () => {
     const nums = RAWK.cart.get();
     const all = nums.map(n => (window.ROCKS || []).find(r => r.number === n)).filter(Boolean);
@@ -95,9 +115,9 @@
 
   /* ---------- rock card (Shop grid, home page Featured) ---------- */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  RAWK.price = r => (r.price == null ? '$—' : '$' + r.price);
+  RAWK.price = r => RAWK.money(r.price);
 
-  /* photos: images/rocks/NNNN-1.jpg (1200 x 1500) and NNNN-1-sm.jpg (600 x 750) */
+  /* photos: images/rocks/A-001-1.jpg (1200 x 1500) and A-001-1-sm.jpg (600 x 750) */
   RAWK.photoBox = (r, ratio, sizes) => {
     if (r.photos && r.photos.length) {
       const f = esc(r.photos[0]), sm = f.replace(/\.jpg$/, '-sm.jpg');

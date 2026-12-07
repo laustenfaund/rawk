@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&family=Syne+Mono&display=swap">
-<link rel="stylesheet" href="css/site.css?v=12">
+<link rel="stylesheet" href="css/site.css?v=13">
 </head>
 <body class="page-product" data-page="product">
 
@@ -27,8 +27,8 @@
 
 <div id="site-footer"></div>
 
-<script src="js/rocks.js?v=12"></script>
-<script src="js/site.js?v=12"></script>
+<script src="js/rocks.js?v=13"></script>
+<script src="js/site.js?v=13"></script>
 <script>
   const number = new URLSearchParams(location.search).get('rock');
   const rock = ROCKS.find(r => r.number === number);
@@ -47,7 +47,7 @@
     document.title = 'No. ' + rock.number + ' · ' + rock.name + ' · rawk';
     const photos = rock.photos.length ? rock.photos : [null, null, null, null];
     const dims = [rock.height, rock.width, rock.depth].some(v => v != null)
-      ? `${dash(rock.height)} × ${dash(rock.width)} × ${dash(rock.depth)} in` : '—';
+      ? `${RAWK.inches(rock.height)} × ${RAWK.inches(rock.width)} × ${RAWK.inches(rock.depth)} in` : '—';
 
     box.innerHTML = `
       <a class="fx back plate" href="shop.html" data-retype>All rawks</a>
@@ -74,7 +74,7 @@
           <dl class="specs">
             <dt>Size group</dt><dd>${rock.size}</dd>
             <dt>Dimensions</dt><dd>${dims}</dd>
-            <dt>Weight</dt><dd>${rock.weight == null ? '—' : rock.weight + ' oz'}</dd>
+            <dt>Weight</dt><dd>${RAWK.weight(rock.weight)}</dd>
             <dt>Found</dt><dd>${dash(rock.foundWhere)}</dd>
             <dt>Date found</dt><dd>${dash(rock.foundWhen)}</dd>
           </dl>
