@@ -56,7 +56,7 @@ window.ROCKS = [
   { number: "A-031", collection: "Arroyo", name: "Liesegang", size: "Talus", price: 100, height: 3.875, width: 3, depth: 1.75, weight: 6, foundWhere: null, foundWhen: null, description: null, sold: false, featured: false, photos: ["A-031-1.jpg", "A-031-2.jpg"] },
   { number: "A-032", collection: "Arroyo", name: "Schistose", size: "Talus", price: 100, height: 4, width: 3, depth: 1.5, weight: 7, foundWhere: null, foundWhen: null, description: null, sold: false, featured: false, photos: ["A-032-1.jpg", "A-032-2.jpg"] },
   { number: "A-033", collection: "Arroyo", name: "Biseau", size: "Murlin", price: 125, height: 5, width: 3.5, depth: 3.25, weight: 48, foundWhere: null, foundWhen: null, description: null, sold: false, featured: false, photos: ["A-033-1.jpg", "A-033-2.jpg"] },
-  { number: "A-034", collection: "Arroyo", name: "Selachian", size: "Murlin", price: 125, height: 5, width: 4.5, depth: 2.25, weight: 35, foundWhere: null, foundWhen: null, description: null, sold: false, featured: false, photos: ["A-034-1.jpg", "A-034-2.jpg"] },
+  { number: "A-034", collection: "Arroyo", name: "Selachian", size: "Murlin", price: 125, height: 5, width: 4.5, depth: 2.25, weight: 35, foundWhere: null, foundWhen: null, description: null, sold: false, featured: true, photos: ["A-034-1.jpg", "A-034-2.jpg"] },
 ];
 
 /* Shipping, by size group, in dollars. The cart uses the highest one among
